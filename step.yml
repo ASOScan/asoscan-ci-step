@@ -9,6 +9,12 @@ description: |-
   prints the error and the build continues, unless you set `fail_below_score`.
 
   You need an ASOScan API key with read scope. Store it as a secret.
+
+  ASOScan is one platform for the whole ASO job on the App Store and Google Play:
+  keyword research and opportunities, daily rank tracking on iOS and Android in every
+  store market, competitor tracking with metadata-change diffs, a metadata simulator,
+  AI metadata and review replies, review sentiment analysis, alerts, Screenshot Studio,
+  AI Visibility, reports, and a public API with webhooks. https://asoscan.com
 website: https://asoscan.com
 source_code_url: https://github.com/ASOScan/asoscan-ci-step
 support_url: https://github.com/ASOScan/asoscan-ci-step/issues
