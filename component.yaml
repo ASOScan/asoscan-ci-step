@@ -1,0 +1,38 @@
+platform: "Common"
+buildPlatform: ""
+displayName: "ASOScan ASO Score"
+description: "Prints your app's ASOScan ASO score and its open ASO recommendations in the build log. Read-only."
+inputs:
+  - key: "AC_ASOSCAN_API_KEY"
+    defaultValue: "$ASOSCAN_API_KEY"
+    isRequired: true
+    title: "ASOScan API key"
+    description: "An ASOScan API key with read scope (asosk_live_...). Store it as a secret environment variable."
+  - key: "AC_ASOSCAN_APP_ID"
+    defaultValue: "$ASOSCAN_APP_ID"
+    isRequired: true
+    title: "ASOScan app ID"
+    description: "The app's ID in ASOScan (the GUID in the app's ASOScan URL)."
+  - key: "AC_ASOSCAN_COUNTRY"
+    defaultValue: ""
+    isRequired: false
+    title: "Country"
+    description: "Two-letter store country code, for example us. Empty uses the app's default country."
+  - key: "AC_ASOSCAN_FAIL_BELOW_SCORE"
+    defaultValue: ""
+    isRequired: false
+    title: "Fail below score"
+    description: "Optional whole number from 0 to 100. If set, the step fails when the score is lower, or when the API call fails."
+outputs:
+  - key: "ASOSCAN_SCORE"
+    defaultValue: "ASOSCAN_SCORE"
+    title: "ASO score"
+    description: "The overall ASO score, 0 to 100."
+  - key: "ASOSCAN_OPEN_RECOMMENDATIONS"
+    defaultValue: "ASOSCAN_OPEN_RECOMMENDATIONS"
+    title: "Open recommendations"
+    description: "The number of open ASO recommendations."
+processFilename: "ruby"
+processArguments: "%AC_STEP_TEMP%/main.rb"
+files:
+  - "main.rb"

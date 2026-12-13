@@ -1,0 +1,55 @@
+title: ASOScan ASO score
+summary: Prints your app's ASOScan ASO score and its open ASO recommendations in the build log.
+description: |-
+  Run this step after a release build. It reads your app's ASO score and the open
+  ASO recommendations from the ASOScan public API and prints them in the build log,
+  with a link to the recommendations screen in ASOScan.
+
+  The step is read-only and uses 0 API credits. If the API is not reachable, the step
+  prints the error and the build continues, unless you set `fail_below_score`.
+
+  You need an ASOScan API key with read scope. Store it as a secret.
+website: https://asoscan.com
+source_code_url: https://github.com/ASOScan/asoscan-ci-step
+support_url: https://github.com/ASOScan/asoscan-ci-step/issues
+
+type_tags:
+  - utility
+
+is_always_run: false
+is_skippable: true
+
+toolkit:
+  bash:
+    entry_file: step.sh
+
+inputs:
+  - api_key:
+    opts:
+      title: ASOScan API key
+      summary: An ASOScan API key with read scope (asosk_live_...). Store it as a Secret.
+      is_required: true
+      is_sensitive: true
+  - app_id:
+    opts:
+      title: ASOScan app ID
+      summary: The app's ID in ASOScan (the GUID in the app's ASOScan URL).
+      is_required: true
+  - country:
+    opts:
+      title: Country
+      summary: Two-letter store country code, for example us. Empty uses the app's default country.
+  - fail_below_score:
+    opts:
+      title: Fail below score
+      summary: Optional whole number from 0 to 100. If set, the step fails when the score is lower, or when the API call fails.
+
+outputs:
+  - ASOSCAN_SCORE:
+    opts:
+      title: ASO score
+      summary: The overall ASO score, 0 to 100.
+  - ASOSCAN_OPEN_RECOMMENDATIONS:
+    opts:
+      title: Open recommendations
+      summary: The number of open ASO recommendations.
